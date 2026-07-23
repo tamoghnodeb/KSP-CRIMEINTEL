@@ -1,0 +1,11 @@
+{
+  "client": {
+    "source": "client"
+  },
+  "functions": {
+    "source": "functions",
+    "targets": [
+      "crime_api"
+    ]
+  }
+}

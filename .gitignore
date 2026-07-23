@@ -1,0 +1,5 @@
+node_modules/
+.catalystrc
+.env
+.DS_Store
+*.log

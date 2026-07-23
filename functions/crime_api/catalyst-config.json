@@ -1,0 +1,7 @@
+{
+  "name": "crime_api",
+  "type": "advancedio",
+  "env": "node18",
+  "main": "index.js",
+  "ignore": []
+}

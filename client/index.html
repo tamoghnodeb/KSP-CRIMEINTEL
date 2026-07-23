@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Driven Crime Analytics & Visualization Platform for Karnataka State Police - Advanced crime intelligence, predictive analytics, and network analysis.">
+    <title>KSP CrimeIntel — AI-Driven Crime Analytics Platform</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>k</text></svg>">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SIDEBAR                                                 -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">KSP</div>
+            <div>
+                <div class="sidebar-title">KSP CrimeIntel</div>
+                <div class="sidebar-subtitle">Karnataka State Police</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Dashboard</div>
+            <a class="nav-item active" data-section="command" href="#command">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-label">Command Center</span>
+            </a>
+
+            <div class="nav-section-label">Intelligence</div>
+            <a class="nav-item" data-section="geospatial" href="#geospatial">
+                <span class="nav-icon">⚲</span>
+                <span class="nav-label">Geospatial Intel</span>
+            </a>
+            <a class="nav-item" data-section="network" href="#network">
+                <span class="nav-icon">☍</span>
+                <span class="nav-label">Network Analysis</span>
+            </a>
+
+            <div class="nav-section-label">Analytics</div>
+            <a class="nav-item" data-section="predictive" href="#predictive">
+                <span class="nav-icon">◠</span>
+                <span class="nav-label">Predictive Analytics</span>
+                <span class="nav-badge" id="nav-badge-risk">!</span>
+            </a>
+            <a class="nav-item" data-section="anomaly" href="#anomaly">
+                <span class="nav-icon">⚲</span>
+                <span class="nav-label">Anomaly Detection</span>
+            </a>
+            <a class="nav-item" data-section="socioeconomic" href="#socioeconomic">
+                <span class="nav-icon">◱</span>
+                <span class="nav-label">Socio-Economic</span>
+            </a>
+
+            <div class="nav-section-label" style="margin-top:auto; padding-top:24px;">System</div>
+            <div class="nav-item" style="pointer-events:none; opacity:0.5;">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label" style="font-size:11px; color:var(--text-muted);">v2.0 | AI Engine Active</span>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT                                            -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div>
+                <div class="top-bar-title" id="top-bar-title">⌂ Command Center</div>
+                <div class="top-bar-breadcrumb" id="top-bar-subtitle">Real-time Crime Intelligence Overview</div>
+            </div>
+            <div class="top-bar-spacer"></div>
+            <div class="filter-group">
+                <select class="filter-select" id="filter-district"></select>
+                <select class="filter-select" id="filter-crime-type"></select>
+                <select class="filter-select" id="filter-year"></select>
+                <button class="filter-btn" id="filter-apply">Apply Filters</button>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SECTION: COMMAND CENTER                         -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <div class="page-section active" id="section-command">
+                <!-- Alert Ticker -->
+                <div class="alert-ticker">
+                    <span class="alert-ticker-icon">⚠</span>
+                    <span class="alert-ticker-content" id="cmd-ticker">Initializing crime intelligence platform... Analyzing 5,000+ incidents across 31 districts...</span>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid stagger-in">
+                    <div class="kpi-card cyan">
+                        <span class="kpi-icon">📋</span>
+                        <div class="kpi-value" id="kpi-total-crimes">0</div>
+                        <div class="kpi-label">Total Incidents</div>
+                        <div class="kpi-change up">↑ 12% vs last year</div>
+                    </div>
+                    <div class="kpi-card magenta">
+                        <span class="kpi-icon">⚲</span>
+                        <div class="kpi-value" id="kpi-active-cases">0</div>
+                        <div class="kpi-label">Active Cases</div>
+                        <div class="kpi-change down">↓ 5% vs last month</div>
+                    </div>
+                    <div class="kpi-card emerald">
+                        <span class="kpi-icon">✓</span>
+                        <div class="kpi-value" id="kpi-clearance-rate">0%</div>
+                        <div class="kpi-label">Clearance Rate</div>
+                        <div class="kpi-change down">↓ Improving trend</div>
+                    </div>
+                    <div class="kpi-card amber">
+                        <span class="kpi-icon">↻</span>
+                        <div class="kpi-value" id="kpi-repeat-offenders">0</div>
+                        <div class="kpi-label">Repeat Offenders</div>
+                        <div class="kpi-change up">↑ Under surveillance</div>
+                    </div>
+                    <div class="kpi-card red">
+                        <span class="kpi-icon">⚠</span>
+                        <div class="kpi-value" id="kpi-risk-alerts">0</div>
+                        <div class="kpi-label">Critical Risk Districts</div>
+                    </div>
+                    <div class="kpi-card purple">
+                        <span class="kpi-icon">☍</span>
+                        <div class="kpi-value" id="kpi-networks">0</div>
+                        <div class="kpi-label">Criminal Networks</div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 1 -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">◠</span> Crime Trend (Monthly)</div>
+                            <span class="card-badge cyan">Live</span>
+                        </div>
+                        <div id="cmd-trend-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">☰</span> Top Crime Types</div>
+                            <span class="card-badge magenta">Distribution</span>
+                        </div>
+                        <div id="cmd-crime-type-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 2 -->
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⊚</span> Crime Categories</div>
+                        </div>
+                        <div id="cmd-category-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⌚</span> Hourly Distribution</div>
+                        </div>
+                        <div id="cmd-hourly-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⚲</span> Key Patterns</div>
+                            <span class="card-badge emerald">AI</span>
+                        </div>
+                        <div id="cmd-patterns" style="max-height:260px; overflow-y:auto;"></div>
+                    </div>
+                </div>
+
+                <!-- Hotspots Table & Alerts -->
+                <div class="grid-2-1">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⚠</span> District Risk Ranking</div>
+                            <span class="card-badge red">Top 10</span>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>District</th>
+                                        <th>Risk</th>
+                                        <th>Status</th>
+                                        <th>Rate/100K</th>
+                                        <th>Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cmd-hotspots-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">!</span> Active Alerts</div>
+                            <span class="card-badge red">Live</span>
+                        </div>
+                        <div id="cmd-alerts" style="max-height:350px; overflow-y:auto;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SECTION: GEOSPATIAL INTELLIGENCE                -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <div class="page-section" id="section-geospatial">
+                <!-- Controls -->
+                <div class="flex items-center justify-between mb-16">
+                    <div class="section-header" style="margin-bottom:0">
+                        <div>
+                            <div class="section-title">⚲ Geospatial Crime Intelligence</div>
+                            <div class="section-description">Interactive maps with hotspot detection and district drill-down</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-8">
+                        <div class="tab-nav" id="map-view-toggle">
+                            <button class="tab-btn active" data-view="heatmap">☀ Heatmap</button>
+                            <button class="tab-btn" data-view="markers">⌖ Markers</button>
+                            <button class="tab-btn" data-view="choropleth">◧ Choropleth</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Slider -->
+                <div class="time-slider-container">
+                    <div class="flex items-center justify-between mb-12">
+                        <span class="text-sm font-semibold">Time Filter</span>
+                        <span class="text-sm text-mono text-cyan" id="map-time-label">All Hours</span>
+                    </div>
+                    <input type="range" class="time-slider" id="map-time-slider" min="-1" max="23" value="-1" step="1">
+                    <div class="time-slider-labels">
+                        <span>All</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>23:00</span>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="card" style="padding:0; position:relative; overflow:hidden;">
+                    <div class="map-container map-container-large" id="map-container"></div>
+                    <!-- Drill-down Panel -->
+                    <div class="drill-panel" id="map-drill-panel">
+                        <button class="drill-panel-close" id="map-drill-close">✕</button>
+                        <div id="map-drill-content"></div>
+                    </div>
+                </div>
+
+                <!-- Crime Type Filter Row -->
+                <div class="flex gap-12 mt-16">
+                    <select class="filter-select" id="map-crime-filter" style="min-width:200px;">
+                        <option value="">All Crime Types</option>
+                    </select>
+                    <div class="legend">
+                        <div class="legend-item"><div class="legend-dot" style="background:#00e676"></div>Low</div>
+                        <div class="legend-item"><div class="legend-dot" style="background:#ffd60a"></div>Medium</div>
+                        <div class="legend-item"><div class="legend-dot" style="background:#ff9100"></div>High</div>
+                        <div class="legend-item"><div class="legend-dot" style="background:#ff4444"></div>Critical</div>
+                        <div class="legend-item"><div class="legend-dot pulse-marker critical" style="width:10px;height:10px"></div>Hotspot Alert</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SECTION: NETWORK ANALYSIS                       -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <div class="page-section" id="section-network">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">☍ Criminal Network & Link Analysis</div>
+                        <div class="section-description">Relationship mapping, repeat offender tracking, and association detection</div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex gap-12 mb-16">
+                    <div class="search-wrapper" style="max-width:300px;">
+                        <span class="search-icon">⚲</span>
+                        <input type="text" class="search-input" id="network-search" placeholder="Search suspects by name...">
+                    </div>
+                    <select class="filter-select" id="network-filter-type">
+                        <option value="all">All Connections</option>
+                        <option value="co_accused">Co-Accused</option>
+                        <option value="gang_member">Gang Members</option>
+                        <option value="operates_at">Location Links</option>
+                    </select>
+                    <select class="filter-select" id="network-filter-gang">
+                        <option value="">All Groups</option>
+                    </select>
+                </div>
+
+                <!-- Network Stats -->
+                <div class="kpi-grid" id="network-stats" style="margin-bottom:16px;"></div>
+
+                <!-- Graph + Profile -->
+                <div class="grid-3-1">
+                    <div class="card" style="padding:0; overflow:hidden;">
+                        <div class="network-container" id="network-container"></div>
+                    </div>
+                    <div class="profile-panel" id="network-profile-panel" style="display:none;">
+                        <div id="network-profile-content">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">👤</div>
+                                <div class="empty-state-text">Click a suspect node to view their profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex gap-16 mt-16">
+                    <div class="legend">
+                        <div class="legend-item"><div class="legend-dot" style="background:#ff4444"></div>High Risk Suspect</div>
+                        <div class="legend-item"><div class="legend-dot" style="background:#ff9100"></div>Medium Risk</div>
+                        <div class="legend-item"><div class="legend-dot" style="background:#ffd60a"></div>Low Risk</div>
+                        <div class="legend-item"><div class="legend-dot" style="background:#00d4ff; border-radius:2px;"></div>Location</div>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item" style="gap:4px;"><span style="display:inline-block;width:20px;border-top:2px dashed #ff4444;"></span>Co-Accused</div>
+                        <div class="legend-item" style="gap:4px;"><span style="display:inline-block;width:20px;border-top:2px solid #ff006e;"></span>Gang Link</div>
+                        <div class="legend-item" style="gap:4px;"><span style="display:inline-block;width:20px;border-top:2px dotted #00d4ff;"></span>Location Link</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SECTION: PREDICTIVE ANALYTICS                   -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <div class="page-section" id="section-predictive">
+                <div class="flex items-center justify-between mb-16">
+                    <div>
+                        <div class="section-title">◠ AI-Driven Predictive Analytics</div>
+                        <div class="section-description">Risk scoring, trend forecasting, and proactive intelligence</div>
+                    </div>
+                </div>
+                    <select class="filter-select" id="predictive-district-select" style="min-width:200px;">
+                        <option value="">All Districts</option>
+                    </select>
+                </div>
+
+                <!-- Risk Score Cards -->
+                <div class="kpi-grid" id="predictive-risk-grid"></div>
+
+                <!-- Forecast & Radar -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">◠</span> Crime Forecast (6-Month Projection)</div>
+                            <span class="card-badge amber">AI Forecast</span>
+                        </div>
+                        <div id="predictive-forecast-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⊚</span> Risk Factor Analysis</div>
+                            <span class="card-badge cyan">Multi-Factor</span>
+                        </div>
+                        <div id="predictive-radar-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Risk Map & Ranking Table -->
+                <div class="grid-2">
+                    <div class="card" style="padding:0; overflow:hidden;">
+                        <div class="card-header" style="padding:16px 20px;">
+                            <div class="card-title"><span class="icon">⚲</span> Risk Heatmap</div>
+                        </div>
+                        <div id="predictive-risk-map" style="height:350px;"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">📋</span> Complete District Risk Ranking</div>
+                        </div>
+                        <div style="overflow-y:auto; max-height:350px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>District</th>
+                                        <th>Score</th>
+                                        <th>Class</th>
+                                        <th>Rate</th>
+                                        <th>Trend</th>
+                                        <th>Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="predictive-ranking-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="card mt-16">
+                    <div class="card-header">
+                        <div class="card-title"><span class="icon">◩</span> AI-Generated Insights</div>
+                        <span class="card-badge purple">Machine Learning</span>
+                    </div>
+                    <div id="predictive-insights" class="flex flex-col gap-8"></div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SECTION: ANOMALY DETECTION                      -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <div class="page-section" id="section-anomaly">
+                <div class="flex items-center justify-between mb-16">
+                    <div>
+                        <div class="section-title">⚲ Statistical Anomaly Detection</div>
+                        <div class="section-description">Z-score analysis, deviation tracking, and pattern alerts</div>
+                    </div>
+                    <div class="flex gap-8">
+                        <select class="filter-select" id="anomaly-severity-filter">
+                            <option value="">All Severities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                        <select class="filter-select" id="anomaly-type-filter">
+                            <option value="">All Types</option>
+                            <option value="spatial">Spatial</option>
+                            <option value="temporal">Temporal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="kpi-grid" id="anomaly-summary-cards"></div>
+
+                <!-- Charts -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">☰</span> Top Deviations</div>
+                            <span class="card-badge red">Z-Score</span>
+                        </div>
+                        <div id="anomaly-deviation-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">◠</span> Temporal Anomalies</div>
+                            <span class="card-badge amber">Timeline</span>
+                        </div>
+                        <div id="anomaly-timeline-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Heatmap & Insights -->
+                <div class="grid-2-1">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⚠</span> Anomaly Heatmap (District × Crime Type)</div>
+                        </div>
+                        <div id="anomaly-heatmap-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">!</span> AI Insights</div>
+                        </div>
+                        <div id="anomaly-insights"></div>
+                    </div>
+                </div>
+
+                <!-- Anomaly Table -->
+                <div class="card mt-16">
+                    <div class="card-header">
+                        <div class="card-title"><span class="icon">📋</span> Detailed Anomaly Log</div>
+                    </div>
+                    <div style="overflow-x:auto; max-height:400px; overflow-y:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Severity</th>
+                                    <th>District</th>
+                                    <th>Crime Type</th>
+                                    <th>Expected</th>
+                                    <th>Actual</th>
+                                    <th>Deviation</th>
+                                    <th>Z-Score</th>
+                                    <th>Direction</th>
+                                </tr>
+                            </thead>
+                            <tbody id="anomaly-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SECTION: SOCIO-ECONOMIC INSIGHTS                -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <div class="page-section" id="section-socioeconomic">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">◠ Socio-Economic Crime Correlation</div>
+                        <div class="section-description">Understanding the demographic drivers behind crime patterns</div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex gap-12 mb-16">
+                    <select class="filter-select" id="socio-indicator-select" style="min-width:200px;">
+                        <option value="urbanRate">Urbanization Rate (%)</option>
+                        <option value="literacyRate">Literacy Rate (%)</option>
+                        <option value="unemploymentRate">Unemployment Rate (%)</option>
+                        <option value="gdpPerCapita">GDP Per Capita (₹)</option>
+                    </select>
+                    <select class="filter-select" id="socio-district-compare-1" style="min-width:180px;">
+                        <option value="">Compare District 1</option>
+                    </select>
+                    <select class="filter-select" id="socio-district-compare-2" style="min-width:180px;">
+                        <option value="">Compare District 2</option>
+                    </select>
+                </div>
+
+                <!-- Scatter & Matrix -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">◱</span> Crime Rate vs Socio-Economic Indicator</div>
+                            <span class="card-badge cyan">Regression</span>
+                        </div>
+                        <div id="socio-correlation-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⊞</span> Correlation Matrix</div>
+                            <span class="card-badge purple">Pearson r</span>
+                        </div>
+                        <div id="socio-matrix-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Radar & Bar -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">⊚</span> District Comparison</div>
+                            <span class="card-badge amber">Radar</span>
+                        </div>
+                        <div id="socio-radar-chart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><span class="icon">☰</span> Crime vs Unemployment (Top Districts)</div>
+                            <span class="card-badge magenta">Dual Axis</span>
+                        </div>
+                        <div id="socio-bar-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Insights -->
+                <div class="card mt-16">
+                    <div class="card-header">
+                        <div class="card-title"><span class="icon">◩</span> AI-Generated Sociological Insights</div>
+                        <span class="card-badge emerald">Intelligence</span>
+                    </div>
+                    <div id="socio-insights" class="flex flex-col gap-8"></div>
+                </div>
+            </div>
+
+        </div> <!-- /page-content -->
+    </div> <!-- /main-content -->
+</div> <!-- /app-container -->
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCRIPTS                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- Libraries -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"></script>
+
+<!-- Application Modules -->
+<script src="js/data.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/map.js"></script>
+<script src="js/network.js"></script>
+<script src="js/predictive.js"></script>
+<script src="js/anomaly.js"></script>
+<script src="js/socioeconomic.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
